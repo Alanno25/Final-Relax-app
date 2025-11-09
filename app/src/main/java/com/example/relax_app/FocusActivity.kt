@@ -7,7 +7,7 @@ import android.widget.Button
 import android.widget.EditText // (เพิ่ม) Import สำหรับช่องพิมพ์
 import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.SeekBar
+
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog // (เพิ่ม) Import สำหรับ Dialog
@@ -21,8 +21,7 @@ class FocusActivity : AppCompatActivity() {
     private lateinit var btnPlus: ImageButton
     private lateinit var btnStart: Button
     private lateinit var ivBack: ImageView
-    private lateinit var seekVolume: SeekBar
-    private lateinit var seekFrequency: SeekBar
+
 
     private var currentMinutes: Long = 30 // ค่าเวลาเริ่มต้น
     // --- ตัวแปรสำหรับ Countdown Timer ---
@@ -40,8 +39,7 @@ class FocusActivity : AppCompatActivity() {
         btnPlus = findViewById(R.id.btnPlus)
         btnStart = findViewById(R.id.btnStart)
         ivBack = findViewById(R.id.ivBack)
-        seekVolume = findViewById(R.id.seekVolume)
-        seekFrequency = findViewById(R.id.seekFrequency)
+
 
         // ตั้งค่าเริ่มต้น
         updateTimerText()
@@ -90,23 +88,7 @@ class FocusActivity : AppCompatActivity() {
             }
         }
 
-        // ตั้งค่า Listener สำหรับ SeekBars (ตัวอย่าง)
-        seekVolume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                // TODO: ใส่ Logic ปรับระดับเสียง
-                // progress คือค่า 0-100
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
 
-        seekFrequency.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                // TODO: ใส่ Logic ปรับความถี่
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
     }
     /**
      * (เพิ่ม) ฟังก์ชันสำหรับแสดง Dialog ให้ผู้ใช้ป้อนเวลา
