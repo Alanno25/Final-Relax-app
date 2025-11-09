@@ -100,7 +100,7 @@
                 android:layout_height="330dp"
                 app:srcCompat="@drawable/ic_candle"
                 android:scaleType="fitCenter"
-                android:contentDescription="Candle" />
+                 />
 
             <!-- ส่วนควบคุมเวลา -->
             <LinearLayout
