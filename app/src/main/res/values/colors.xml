@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Material Theme colors -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+
+    <!-- Focus Mode colors -->
+    <color name="focus_background">#FDF3E9</color> <!-- Light cream -->
+    <color name="focus_card">#F3C9B8</color> <!-- Light orange/pink -->
+    <color name="focus_button">#697B58</color> <!-- Dark green -->
+    <color name="focus_text_icon">#46352E</color> <!-- Dark brown -->
+    <color name="focus_accent">#E76F51</color> <!-- Fire orange -->
+    <color name="focus_slider_bg">#F0A990</color> <!-- Slider orange -->
+
+    <!-- Relax Mode colors -->
+    <color name="relax_background">#D6E3F0</color> <!-- Light blue -->
+    <color name="relax_card">#A5B9D8</color> <!-- Blue-purple -->
+    <color name="relax_button">#697B58</color> <!-- Dark green (same as focus) -->
+    <color name="relax_text_icon">#3E4A59</color> <!-- Dark blue/grey -->
+    <color name="relax_slider_bg">#889EC5</color> <!-- Slider blue -->
+</resources>

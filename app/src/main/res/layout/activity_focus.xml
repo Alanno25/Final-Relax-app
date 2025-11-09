@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ไฟล์ Layout XML สำหรับหน้า "Focus Mode"
+ใช้ ConstraintLayout เพื่อจัดวางองค์ประกอบต่างๆ ตามตำแหน่งในภาพ
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/focus_background"
+    tools:context=".FocusActivity">
+
+    <!-- แถบ Top Bar -->
+
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="Back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/baseline_arrow_back_ios_24"
+        app:tint="@color/focus_text_icon" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Focus Mode"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/focus_text_icon"
+        app:layout_constraintTop_toTopOf="@id/ivBack"
+        app:layout_constraintBottom_toBottomOf="@id/ivBack"
+        app:layout_constraintStart_toEndOf="@id/ivBack"
+        app:layout_constraintEnd_toStartOf="@id/ivProfile" />
+
+    <!--
+    หมายเหตุ: @drawable/ic_fire และ @drawable/ic_profile
+    คุณต้องเพิ่มไอคอนเหล่านี้ในโฟลเดอร์ drawable ของคุณ
+    คุณสามารถใช้ Vector Asset Studio ใน Android Studio เพื่อหาไอคอนที่คล้ายกัน
+    -->
+    <ImageView
+        android:id="@+id/ivFire"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        app:srcCompat="@drawable/ic_fire"
+        app:tint="@color/focus_accent"
+        app:layout_constraintStart_toEndOf="@id/tvTitle"
+        app:layout_constraintTop_toTopOf="@id/tvTitle"
+        app:layout_constraintBottom_toBottomOf="@id/tvTitle"
+        android:contentDescription="Focus icon" />
+
+    <ImageView
+        android:id="@+id/ivProfile"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivBack"
+        app:srcCompat="@drawable/ic_profile"
+        app:tint="@color/focus_text_icon"
+        android:contentDescription="Profile" />
+
+    <!-- กล่องหลัก (CardView) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardTimer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="32dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/focus_card"
+        app:layout_constraintTop_toBottomOf="@id/ivBack"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <!--
+            หมายเหตุ: @drawable/ic_candle
+            คุณต้องเพิ่มรูปเทียนนี้ในโฟลเดอร์ drawable
+            (ผมใช้ placeholder ของ Android ไปก่อน)
+            -->
+            <ImageView
+                android:id="@+id/ivCandle"
+                android:layout_width="200dp"
+                android:layout_height="330dp"
+                app:srcCompat="@drawable/ic_candle"
+                android:scaleType="fitCenter"
+                android:contentDescription="Candle" />
+
+            <!-- ส่วนควบคุมเวลา -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="24dp">
+
+                <ImageButton
+                    android:id="@+id/btnMinus"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_remove"
+                    app:tint="@color/focus_text_icon"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Decrease time" />
+
+                <TextView
+                    android:id="@+id/tvTimer"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="50 Min"
+                    android:textSize="34sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/focus_text_icon"
+                    android:gravity="center"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"/>
+
+                <ImageButton
+                    android:id="@+id/btnPlus"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/outline_add_24"
+                    app:tint="@color/focus_text_icon"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Increase time" />
+            </LinearLayout>
+
+            <!-- ปุ่ม Start -->
+            <Button
+                android:id="@+id/btnStart"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Start"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/focus_button"
+                android:textColor="@color/white"
+                app:cornerRadius="30dp"
+                android:layout_marginTop="24dp"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- แถบควบคุมเสียง (SeekBars) -->
+    <!-- คุณต้องใช้ CardView หรือ MaterialCardView เพื่อสร้างพื้นหลังมน -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardVolume"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/cardTimer"
+        app:layout_constraintEnd_toEndOf="@id/cardTimer"
+        app:layout_constraintTop_toBottomOf="@id/cardTimer"
+        android:layout_marginTop="24dp"
+        app:cardBackgroundColor="@color/focus_slider_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_volume"
+                app:tint="@color/white"
+                android:contentDescription="Volume"/>
+            <SeekBar
+                android:id="@+id/seekVolume"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:progress="70"
+                android:thumbTint="@color/white"
+                android:progressTint="@color/white"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardFrequency"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/cardVolume"
+        app:layout_constraintEnd_toEndOf="@id/cardVolume"
+        app:layout_constraintTop_toBottomOf="@id/cardVolume"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="@color/focus_slider_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_frequency"
+                app:tint="@color/white"
+                android:contentDescription="Frequency"/>
+            <SeekBar
+                android:id="@+id/seekFrequency"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:progress="80"
+                android:thumbTint="@color/white"
+                android:progressTint="@color/white"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
